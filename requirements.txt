@@ -1,0 +1,6 @@
+pandas
+jupyter
+requests
+beautifulsoup4
+selenium
+webdriver-manager
