@@ -2,7 +2,7 @@
 
 ### Dashboard Link
 
-[View the dashboard](Dashboard-Screenshots/dashboard.jpg)
+[View both dashboard screenshots](#report-snapshot)
 
 ## Problem Statement
 
@@ -42,11 +42,13 @@ ORDER BY avg_price;
 
 ## Report Snapshot
 
-- **Brand Analysis**
-- [**Product Details**](Dashboard-Screenshots/dashboard.jpg)
-- **Brand & Product Analysis**
+### 1. Brand and Product Analysis
 
-![Power BI report filtered to the Value tier](Dashboard-Screenshots/dashboard.jpg)
+![Price tiers, discounts and ratings across 910 USB-C products](Dashboard-Screenshots/01-brand-and-product-analysis.webp)
+
+### 2. Brand Analysis
+
+![Brand rankings by product count and rating with the most reviewed and most discounted products](Dashboard-Screenshots/02-brand-analysis.webp)
 
 ## Insights
 
@@ -70,7 +72,7 @@ The budget tier averaged **68.53%** off the advertised reference price, compared
 - [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) — Offline SQLite analysis
 - [`notebooks/collection.ipynb`](notebooks/collection.ipynb) — Collection methods
 - [`analysis.sql`](analysis.sql) — 12 SQL queries
-- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Dashboard preview
+- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Two Power BI dashboard screenshots
 - [`requirements.txt`](requirements.txt) — Python dependencies
 
 <details>
