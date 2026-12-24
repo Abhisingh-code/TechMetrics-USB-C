@@ -1,40 +1,58 @@
-# 🔌 TechMetrics USB-C Pricing & Ratings | Python & Power BI
+# TechMetrics USB-C Pricing & Ratings
 
-I compared **pricing, advertised discounts and ratings** across Amazon India listings to see whether more expensive USB-C accessories received better reviews.
+### Dashboard Link
 
-### 📊 Project Overview
+[View the dashboard](Dashboard-Screenshots/dashboard.jpg)
 
-- **910 listings** across **3 price tiers**
-- **299 budget** | **136 value** | **475 premium** listings
-- **3.37 stars** on average for both budget and premium listings
+## Problem Statement
 
-### 🛠️ Tools & Skills
+Do higher-priced USB-C accessories receive better ratings, and how do advertised discounts vary by price tier?
+
+The analysis covers 910 Amazon India listings across three price tiers.
 
 **Python | Selenium | Beautiful Soup | Pandas | SQLite | Power BI**
 
-### 🔧 Key Work Performed
+### Steps followed
 
-- **Data collection** — Collected listing prices, ratings and review counts using Python and Selenium.
-- **Data cleaning** — Removed duplicate product IDs and checked prices and ratings for missing values.
-- **SQL analysis** — Ran 12 queries to compare brands, discounts, ratings and review volume.
-- **Dashboard design** — Added price tier filters to compare similar products.
+- **Step 1.** Collected listing prices, ratings and review counts using Python and Selenium.
 
-### 📌 Dashboard Pages
+- **Step 2.** Removed duplicate product IDs and checked prices and ratings for missing values.
+
+- **Step 3.** Ran 12 queries to compare brands, discounts, ratings and review volume.
+
+- **Step 4.** Added price tier filters to compare similar products.
+
+**How to check the result**
+
+Compare listing averages across the three tiers. Check the product type before comparing devices because the results include both adapters and hubs.
+
+**SQL for the price tiers**
+
+```sql
+SELECT 
+    price_tier,
+    COUNT(*) AS products,
+    ROUND(AVG(current_price), 0) AS avg_price,
+    ROUND(AVG(discount_percent), 1) AS avg_discount,
+    ROUND(AVG(rating), 2) AS avg_rating
+FROM products
+GROUP BY price_tier
+ORDER BY avg_price;
+```
+
+## Report Snapshot
 
 - **Brand Analysis**
 - [**Product Details**](Dashboard-Screenshots/dashboard.jpg)
 - **Brand & Product Analysis**
 
-### 📂 Project Files
+![Power BI report filtered to the Value tier](Dashboard-Screenshots/dashboard.jpg)
 
-- [`Datasets/`](Datasets/) — Cleaned product listings
-- [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) — Offline SQLite analysis
-- [`notebooks/collection.ipynb`](notebooks/collection.ipynb) — Collection methods
-- [`analysis.sql`](analysis.sql) — 12 SQL queries
-- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Dashboard preview
-- [`requirements.txt`](requirements.txt) — Python dependencies
+## Insights
 
-### 💡 Price Tier Comparison
+### [1] Prices and ratings
+
+Across **910 listings**, budget and premium products both averaged **3.37 stars** despite mean prices of **₹427** and **₹8,825**. Each listing has equal weight regardless of review count.
 
 | Tier | Listings | Mean price | Mean discount | Mean rating |
 |---|---:|---:|---:|---:|
@@ -42,14 +60,18 @@ I compared **pricing, advertised discounts and ratings** across Amazon India lis
 | Value | 136 | ₹1,076 | 58.02% | 3.24 |
 | Premium | 475 | ₹8,825 | 38.26% | 3.37 |
 
-Budget and premium listings had nearly identical average ratings despite a large price difference. These are unweighted listing averages. Search results include adapters as well as hubs, so a buying comparison should first match port count, power delivery and device compatibility.
+### [2] Advertised discounts
 
-<details>
-<summary>View dashboard preview</summary>
+The budget tier averaged **68.53%** off the advertised reference price, compared with **38.26%** for premium products. These percentages do not measure historical price changes.
 
-![Power BI report filtered to the Value tier](Dashboard-Screenshots/dashboard.jpg)
+## Project Files
 
-</details>
+- [`Datasets/`](Datasets/) — Cleaned product listings
+- [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) — Offline SQLite analysis
+- [`notebooks/collection.ipynb`](notebooks/collection.ipynb) — Collection methods
+- [`analysis.sql`](analysis.sql) — 12 SQL queries
+- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Dashboard preview
+- [`requirements.txt`](requirements.txt) — Python dependencies
 
 <details>
 <summary>Run the analysis offline</summary>
@@ -60,7 +82,7 @@ The separate [collection notebook](notebooks/collection.ipynb) documents the ori
 
 </details>
 
-### 👤 Author
+### Author
 
 **Abhishek Singh Janawa**
 
